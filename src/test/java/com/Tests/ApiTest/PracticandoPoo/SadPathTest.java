@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 
 public class SadPathTest extends BaseTest {
 
-
     @Test
     public void obtenerRegistroErroneoDelservidor() {
 
@@ -18,7 +17,7 @@ public class SadPathTest extends BaseTest {
 
         paginaPrincipal.realizarBusqueda(titulo);
         
-page.locator("[data-test='no-results']").waitFor(new Locator.WaitForOptions().setTimeout(20000));
+     page.locator("[data-test='no-results']").waitFor(new Locator.WaitForOptions().setTimeout(20000));
 
     assertThat(page.locator("[data-test='no-results']")).isVisible();
     }

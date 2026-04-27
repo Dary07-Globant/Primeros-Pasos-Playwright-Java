@@ -17,12 +17,15 @@ public class prepararAPI {
 
     public String obtenerTituloDelPost() {
 
-        if (!respuesta.ok()) {
-            throw new RuntimeException("Error al obtener el registro: " + respuesta.status());
-        }
 
         JsonObject objetoJson = JsonParser.parseString(respuesta.text()).getAsJsonObject();
         String titulo = objetoJson.get("title").getAsString();
+
+        if (!respuesta.ok()) {
+            throw new RuntimeException("Error al obtener el registro: " + respuesta.status());
+        }
+        
         return titulo;
+
     }
 }
