@@ -4,22 +4,24 @@ import java.util.List;
 import java.util.Map;
 
 import io.cucumber.java.DataTableType;
+import io.cucumber.java.Before;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.assertj.core.api.Assertions;
 
 public class ProductCatalogStepDefinitions {
 
-     NavBar navBar;
-    SearchComponent searchComponent;
-    ProductList productList;
+    private NavBar navBar;
+    private SearchComponent searchComponent;
+    private ProductList productList;
 
     @Before
     public void setupPageObjects() {
-         navBar = new NavBar(PlaywrightCucumberFixtures.getPage());
-         searchComponent = new SearchComponent(PlaywrightCucumberFixtures.getPage());
-         productList = new ProductList(PlaywrightCucumberFixtures.getPage());
+         navBar = new NavBar(PlaywrightCucumberFixture.getPage());
+         searchComponent = new SearchComponent(PlaywrightCucumberFixture.getPage());
+         productList = new ProductList(PlaywrightCucumberFixture.getPage());
     }
 
     @Given("Sally is on the home page")

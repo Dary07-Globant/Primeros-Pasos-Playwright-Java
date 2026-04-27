@@ -5,9 +5,12 @@ import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import io.cucumber.java.Before;
+import io.cucumber.java.After;
+import java.util.Arrays;
 
 public class PlaywrightCucumberFixture {
-    
+
     private static final ThreadLocal<Playwright> playwright
             = ThreadLocal.withInitial(() -> {
                 Playwright playwright = Playwright.create();
@@ -39,7 +42,7 @@ public class PlaywrightCucumberFixture {
         browserContext.get().close();
     }
 
-    @AfterAll
+    @After(order = 0)
     public static void tearDown() {
         browser.get().close();
         browser.remove();

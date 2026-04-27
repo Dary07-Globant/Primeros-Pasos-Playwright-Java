@@ -1,12 +1,16 @@
 package com.Tests.ApiTest.PracticandoBDD;
 
 import com.microsoft.playwright.Tracing;
+import io.cucumber.java.Before;
+import io.cucumber.java.After;
+import io.cucumber.java.Scenario;
+import java.nio.file.Paths;
 
 public class ScenarioTracingFixtures {
 
-        @Before
+    @Before
     public void setupTracing() {
-        PlaywrightCucumberFixtures.getBrowserContext().tracing().start(
+        PlaywrightCucumberFixture.getBrowserContext().tracing().start(
                 new Tracing.StartOptions()
                         .setScreenshots(true)
                         .setSnapshots(true)
@@ -17,7 +21,7 @@ public class ScenarioTracingFixtures {
     @After
     public void recordTraces(Scenario scenario) {
         String traceName = scenario.getName().replace(" ","-").toLowerCase();
-        PlaywrightCucumberFixtures.getBrowserContext().tracing().stop(
+        PlaywrightCucumberFixture.getBrowserContext().tracing().stop(
                 new Tracing.StopOptions()
                         .setPath(Paths.get("target/traces/trace-" + traceName + ".zip"))
         );
